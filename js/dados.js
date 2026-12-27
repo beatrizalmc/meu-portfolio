@@ -34,7 +34,9 @@ const textosProjetos = {
         github: "Código no GitHub",
         previa: "Prévia do projeto",
         tecnologias: "Tecnologias",
-        filtrarPor: "Filtrar projetos por categoria"
+        filtrarPor: "Filtrar projetos por categoria",
+        verMais: "Ver mais projetos",
+        verMenos: "Mostrar menos"
     },
     en: {
         todos: "All",
@@ -42,17 +44,130 @@ const textosProjetos = {
         github: "Code on GitHub",
         previa: "Project preview",
         tecnologias: "Technologies",
-        filtrarPor: "Filter projects by category"
+        filtrarPor: "Filter projects by category",
+        verMais: "See more projects",
+        verMenos: "Show less"
     }
 };
 
-// Lista de projetos
+// Quantos projetos aparecem antes do botão "Ver mais projetos"
+const projetosIniciais = 6;
+
+// Lista de projetos (os primeiros da lista são os que aparecem primeiro)
 // Campos opcionais: status, funcionalidades, imagem, posicaoImagem, demo
 const projetos = [
     {
         categoria: "web",
+        titulo: { pt: "Linha 30 — Hackathon Tech Girls", en: "Linha 30 — Tech Girls Hackathon" },
+        status: { pt: "Em desenvolvimento", en: "In development" },
+        descricao: {
+            pt: "Projeto do Hackathon Tech Girls (tema Saúde Pública): acompanhamento da sífilis na gestação para equipes de UBS, do teste reagente ao parto. Usa IA (Google Gemini) para apoiar a leitura de laudos, com forte foco em segurança e testes automatizados.",
+            en: "Tech Girls Hackathon project (Public Health theme): tracking syphilis during pregnancy for primary care (UBS) teams, from the reactive test to delivery. It uses AI (Google Gemini) to support reading lab reports, with a strong focus on security and automated testing."
+        },
+        tecnologias: ["PHP", "MySQL", "JavaScript", "Google Gemini API"],
+        funcionalidades: {
+            pt: ["Validação das respostas de IA no servidor", "Proteção contra CSRF e sessão com expiração", "Isolamento de dados por unidade de saúde (UBS)", "90 testes automatizados cobrindo regras clínicas e segurança"],
+            en: ["Server-side validation of AI responses", "CSRF protection and session expiration", "Data isolation per health unit (UBS)", "90 automated tests covering clinical rules and security"]
+        },
+        imagem: "images/proj-linha30.webp",
+        posicaoImagem: "top",
+        demo: "",
+        github: "https://github.com/beatrizalmc/projeto-linha-30"
+    },
+    {
+        categoria: "web",
+        titulo: { pt: "Site Profissional: Emerson Personal Trainer", en: "Professional Website: Emerson Personal Trainer" },
+        status: { pt: "Quase finalizado", en: "Almost finished" },
+        descricao: {
+            pt: "Site de um personal trainer real, com foco em conversão pelo WhatsApp, performance, acessibilidade e testes automatizados de ponta a ponta.",
+            en: "Website for a real personal trainer, focused on WhatsApp conversion, performance, accessibility and automated end-to-end testing."
+        },
+        tecnologias: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Playwright"],
+        funcionalidades: {
+            pt: ["Imagens otimizadas em AVIF/WebP", "Testes de acessibilidade automatizados (axe-core)", "Integração contínua com GitHub Actions"],
+            en: ["Optimized AVIF/WebP images", "Automated accessibility testing (axe-core)", "Continuous integration with GitHub Actions"]
+        },
+        imagem: "images/proj-emerson.webp",
+        posicaoImagem: "top",
+        demo: "", // [preencher] link do site quando estiver publicado
+        github: "https://github.com/beatrizalmc/emerson-personal-trainer"
+    },
+    {
+        categoria: "web",
+        titulo: { pt: "Biblioteca Pessoal", en: "Personal Library" },
+        status: { pt: "Em andamento", en: "In progress" },
+        descricao: {
+            pt: "Marginália: uma estante virtual para organizar os seus livros físicos. Aplicação full stack com autenticação própria e testes automatizados.",
+            en: "Marginália: a virtual bookshelf to organize your physical books. Full-stack application with custom authentication and automated tests."
+        },
+        tecnologias: ["React", "Node.js", "Express", "PostgreSQL", "Drizzle ORM", "TanStack Query"],
+        funcionalidades: {
+            pt: ["Autenticação própria com cookies seguros (httpOnly)", "Validação de dados compartilhada entre front-end e API (Zod)", "Testes automatizados de API e de interface"],
+            en: ["Custom authentication with secure (httpOnly) cookies", "Data validation shared between front-end and API (Zod)", "Automated API and UI testing"]
+        },
+        imagem: "images/proj-marginalia.webp",
+        posicaoImagem: "top",
+        demo: "",
+        github: "https://github.com/beatrizalmc/biblioteca-pessoal"
+    },
+    {
+        categoria: "web",
+        titulo: { pt: "Sistema de Gerenciamento de Organização de Casamento", en: "Wedding Planning Management System" },
+        status: { pt: "Em desenvolvimento", en: "In development" },
+        descricao: {
+            pt: "Nuply: o casamento e o dinheiro do casal no mesmo lugar. Reserva, pagamentos a fornecedores, vencimentos e metas, com API própria e testes automatizados.",
+            en: "Nuply: the wedding and the couple's money in one place. Savings, vendor payments, due dates and goals, with a custom API and automated testing."
+        },
+        tecnologias: ["React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma"],
+        funcionalidades: {
+            pt: ["Gráficos de acompanhamento (Recharts)", "Autenticação segura com Argon2", "Documentação da API em OpenAPI", "Monorepo organizado com pnpm workspaces"],
+            en: ["Tracking charts (Recharts)", "Secure authentication with Argon2", "API documentation with OpenAPI", "Monorepo organized with pnpm workspaces"]
+        },
+        imagem: "images/proj-nuply.webp",
+        posicaoImagem: "top",
+        demo: "",
+        github: "" // [preencher] ainda sem repositório público
+    },
+    {
+        categoria: "web",
+        titulo: { pt: "Sistema de Gestão — APAE", en: "Management System — APAE" },
+        status: { pt: "Em andamento", en: "In progress" },
+        descricao: {
+            pt: "Desenvolve+: sistema web para gestão de alunos e professores, pensado para a educação inclusiva na APAE. Projeto acadêmico em grupo, que continua no próximo semestre.",
+            en: "Desenvolve+: a web system to manage students and teachers, designed for inclusive education at APAE, a Brazilian non-profit that supports people with intellectual disabilities. Academic group project, continuing next semester."
+        },
+        tecnologias: ["React", "React Router", "Bootstrap", "Vite"],
+        funcionalidades: {
+            pt: ["Cadastro de alunos e professores", "Navegação por rotas (alunos, professores, etc.)", "Dados salvos no navegador (localStorage)"],
+            en: ["Student and teacher records", "Route-based navigation (students, teachers, etc.)", "Data saved in the browser (localStorage)"]
+        },
+        imagem: "images/proj-desenvolve.webp",
+        posicaoImagem: "top",
+        demo: "",
+        github: "" // repositório privado (projeto em grupo) — sem link público por enquanto
+    },
+    {
+        categoria: "back-end",
+        titulo: { pt: "Automação de Organização de E-mail", en: "Email Organization Automation" },
+        status: { pt: "Em andamento", en: "In progress" },
+        descricao: {
+            pt: "Script em Python que organiza automaticamente e-mails do Gmail e do Outlook a partir de regras configuráveis, executado periodicamente por integração contínua.",
+            en: "Python script that automatically organizes Gmail and Outlook emails based on configurable rules, run periodically through continuous integration."
+        },
+        tecnologias: ["Python", "Gmail API", "Microsoft Graph API", "GitHub Actions"],
+        funcionalidades: {
+            pt: ["Autenticação via OAuth 2.0", "Regras de organização definidas em YAML", "Execução automática a cada 4 horas", "Testes automatizados a cada push"],
+            en: ["OAuth 2.0 authentication", "Organization rules defined in YAML", "Automatic run every 4 hours", "Automated tests on every push"]
+        },
+        imagem: "",
+        posicaoImagem: "top",
+        demo: "",
+        github: "" // [preencher] ainda sem repositório público
+    },
+    {
+        categoria: "web",
         titulo: { pt: "Meu Portfólio", en: "My Portfolio" },
-        status: { pt: "", en: "" },
+        status: { pt: "Em andamento", en: "In progress" },
         descricao: {
             pt: "Meu portfólio profissional, desenvolvido com HTML, CSS e JavaScript e publicado no GitHub Pages.",
             en: "My professional portfolio, built with HTML, CSS and JavaScript and published on GitHub Pages."
@@ -66,6 +181,36 @@ const projetos = [
         posicaoImagem: "top",
         demo: "",
         github: "https://github.com/beatrizalmc/meu-portfolio"
+    },
+    {
+        categoria: "web",
+        titulo: { pt: "Gerenciador de Cursos", en: "Course Manager" },
+        status: { pt: "", en: "" },
+        descricao: {
+            pt: "Certifika: gerenciador de certificados para organizar cursos, eventos e certificações em um só lugar, com filtros por área e situação e o total de horas acumuladas. Desenvolvido com React e Tailwind CSS.",
+            en: "Certifika: a certificate manager to organize courses, events and certifications in one place, with filters by area and status and the total hours completed. Built with React and Tailwind CSS."
+        },
+        tecnologias: ["React", "Tailwind CSS"],
+        funcionalidades: { pt: [], en: [] },
+        imagem: "images/proj-gerenciador-cursos.webp",
+        posicaoImagem: "top",
+        demo: "",
+        github: "https://github.com/beatrizalmc/gerenciador-de-cursos-react"
+    },
+    {
+        categoria: "web",
+        titulo: { pt: "Gerador de CSS com IA", en: "AI CSS Generator" },
+        status: { pt: "", en: "" },
+        descricao: {
+            pt: "Gerador de código CSS com IA: você descreve o efeito que imagina e a ferramenta gera o código.",
+            en: "AI-powered CSS code generator: you describe the effect you have in mind and the tool generates the code."
+        },
+        tecnologias: [], // [preencher]
+        funcionalidades: { pt: [], en: [] },
+        imagem: "images/proj-css-generator.webp",
+        posicaoImagem: "top",
+        demo: "",
+        github: "https://github.com/beatrizalmc/css-generator"
     },
     {
         categoria: "web",
@@ -84,36 +229,6 @@ const projetos = [
     },
     {
         categoria: "web",
-        titulo: { pt: "Gerenciador de Cursos", en: "Course Manager" },
-        status: { pt: "", en: "" },
-        descricao: {
-            pt: "Gerenciador de cursos desenvolvido com React e Tailwind CSS.",
-            en: "Course manager built with React and Tailwind CSS."
-        },
-        tecnologias: ["React", "Tailwind CSS"],
-        funcionalidades: { pt: [], en: [] },
-        imagem: "images/proj-certifika.png",
-        posicaoImagem: "top",
-        demo: "",
-        github: "https://github.com/beatrizalmc/gerenciador-de-cursos-react"
-    },
-    {
-        categoria: "web",
-        titulo: { pt: "Gerador de CSS com IA", en: "AI CSS Generator" },
-        status: { pt: "", en: "" },
-        descricao: {
-            pt: "Gerador de código CSS com IA: você descreve o efeito que imagina e a ferramenta gera o código.",
-            en: "AI-powered CSS code generator: you describe the effect you have in mind and the tool generates the code."
-        },
-        tecnologias: ["HTML", "CSS", "IA"], 
-        funcionalidades: { pt: [], en: [] },
-        imagem: "images/proj-css-generator.webp",
-        posicaoImagem: "top",
-        demo: "",
-        github: "https://github.com/beatrizalmc/css-generator"
-    },
-    {
-        categoria: "web",
         titulo: { pt: "Mario Jump Game", en: "Mario Jump Game" },
         status: { pt: "", en: "" },
         descricao: {
@@ -126,38 +241,21 @@ const projetos = [
         posicaoImagem: "bottom",
         demo: "",
         github: "https://github.com/beatrizalmc/mario-jump-game"
-    },
-    {
-        categoria: "web",
-        titulo: { pt: "Análise de Vendas de Videogames", en: "Videogame Sales Analysis" },
-        status: { pt: "", en: "" },
-        descricao: {
-            pt: "Este projeto realiza uma análise exploratória completa sobre vendas de videogames, utilizando um conjunto de dados com mais de 16.000 jogos de diversas plataformas, gêneros e regiões do mundo.",
-            en: "This project performs a complete exploratory analysis on videogame sales, using a dataset with over 16,000 games from various platforms, genres, and regions of the world."
-        },
-        tecnologias: ["Python", "Pandas", "Plotly Express"],
-        funcionalidades: { pt: [], en: [] },
-        imagem: "images/proj-videogame.webp",
-        posicaoImagem: "top",
-        demo: "",
-        github: "https://github.com/beatrizalmc/videogame-sales-analysis"
-    },
-    {
-        categoria: "web",
-        titulo: { pt: "Análise de Dados – Cancelamentos", en: "Data Analysis – Cancellations" },
-        status: { pt: "", en: "" },
-        descricao: {
-            pt: "Este projeto foi desenvolvido, juntamente com a Hashtag Treinamentos, para praticar análise de dados utilizando Python , focando em limpeza, exploração e visualização de dados.",
-            en: "This project was developed in conjunction with Hashtag Treinamentos to practice data analysis using Python, focusing on data cleaning, exploration, and visualization."
-        },
-        tecnologias: ["Python", "Pandas", "Matplotlib", "Seaborn"],
-        funcionalidades: { pt: [], en: [] },
-        imagem: "",
-        posicaoImagem: "top",
-        demo: "",
-        github: "https://github.com/beatrizalmc/Projeto-Analise-de-Dados-com-Python"
     }
 
+    // ---------------------------------------------------------------
+    // Projetos que estavam na versão antiga do portfólio.
+    // Para voltar a exibir um deles, copie o bloco de um projeto acima,
+    // preencha e use a imagem (.png) que já está na pasta images/:
+    //
+    // Calculadora com React     | calculadora-react-dio          | proj-calculadora.webp
+    // Teclado Musical           | projeto-teclado-musical        | proj-teclado-musical.webp
+    // Sistema bancário em PHP   | sistema-bancario-em-php        | proj-banco-php.webp        (back-end)
+    // Simulação de Mercado (Py) | Simulacao-de-Mercado-com-Python| proj-mercado-python.webp   (back-end)
+    // Videogame Sales Analysis  | videogame-sales-analysis       | proj-videogame.webp        (dados)
+    // Formulário de Matrícula   | formulario-matricula           | proj-form-matricula.webp
+    // Pokedex com consumo de API| projeto-pokedex-js             | proj-pokedex.webp
+    // ---------------------------------------------------------------
 ];
 
 // =====================================================================
@@ -195,7 +293,8 @@ const habilidades = [
             { nome: "Bootstrap", nivel: "intermediario", icone: "images/tech/bootstrap.svg" },
             { nome: "Tailwind CSS", nivel: "intermediario", icone: "images/tech/tailwindcss.svg" },
             { nome: "TypeScript", nivel: "basico", icone: "images/tech/typescript.svg" },
-            { nome: "SASS", nivel: "basico", icone: "images/tech/sass.svg" }
+            { nome: "SASS", nivel: "basico", icone: "images/tech/sass.svg" },
+            { nome: "Next.js", nivel: "basico", icone: "images/tech/nextjs.svg" }
         ]
     },
     {
@@ -215,7 +314,10 @@ const habilidades = [
             { nome: "SQL", nivel: "intermediario", sigla: "SQL" },
             { nome: "MySQL", nivel: "intermediario", icone: "images/tech/mysql.svg" },
             { nome: "SQL Server", nivel: "intermediario", icone: "images/tech/microsoftsqlserver.svg" },
-            { nome: "Entity Framework", nivel: "basico", sigla: "EF" }
+            { nome: "PostgreSQL", nivel: "basico", icone: "images/tech/postgresql.svg" },
+            { nome: "Entity Framework", nivel: "basico", sigla: "EF" },
+            { nome: "Prisma", nivel: "basico", icone: "images/tech/prisma.svg" },
+            { nome: "Drizzle ORM", nivel: "basico", sigla: "Dz" }
         ]
     },
     {
@@ -224,6 +326,7 @@ const habilidades = [
             { nome: "Excel", nivel: "avancado", sigla: "XL" },
             { nome: "Power BI", nivel: "intermediario", sigla: "BI" },
             { nome: "Power Automate", nivel: "basico", sigla: "PA" },
+            { nome: "VBA", nivel: "basico", sigla: "VB" },
             { nome: "Power Apps", nivel: "estudando", sigla: "Ap" }
         ]
     },
@@ -232,6 +335,9 @@ const habilidades = [
         itens: [
             { nome: "Git/GitHub", nivel: "intermediario", icone: "images/tech/git.svg" },
             { nome: "Figma", nivel: "intermediario", icone: "images/tech/figma.svg" },
+            { nome: "Docker", nivel: "basico", icone: "images/tech/docker.svg" },
+            { nome: "GitHub Actions", nivel: "basico", icone: "images/tech/githubactions.svg" },
+            { nome: { pt: "Testes automatizados (Vitest, Playwright)", en: "Automated testing (Vitest, Playwright)" }, nivel: "basico", sigla: "QA" },
             { nome: "Kanban", nivel: "intermediario", sigla: "Kb" },
             { nome: { pt: "Metodologias ágeis", en: "Agile methodologies" }, nivel: "estudando", sigla: "Ag" }
         ]
@@ -283,15 +389,26 @@ const textosExperiencia = {
 
 const experiencias = [
     {
-        cargo: { pt: "Estágio em TI", en: "IT Internship" },
+        cargo: { pt: "Estagiária em Dados", en: "Data Intern" },
         empresa: "COCAL",
         inicio: "2026-08",
         fim: "",
         descricao: {
-            pt: "Manipulação, organização e tratamento de dados em planilhas, estruturando informações para apoiar análises e subsidiar a tomada de decisão. Construção e manutenção de relatórios e dashboards interativos no Power BI. Desenvolvo e otimizo fluxos de trabalho utilizando Power Automate.",
-            en: "Manipulation, organization and processing of data in spreadsheets, structuring information to support analyses and decision-making. Building and maintaining reports and interactive dashboards in Power BI. I develop and optimize workflows using Power Automate."
+            pt: "Manipulação, organização e tratamento de dados em planilhas, estruturando informações para apoiar análises e subsidiar a tomada de decisão. Construção e manutenção de relatórios e dashboards interativos no Power BI. Desenvolvo e otimizo fluxos de trabalho utilizando Power Automate, e criei automações em VBA que reduziram o tempo gasto em tarefas repetitivas.",
+            en: "Manipulation, organization and processing of data in spreadsheets, structuring information to support analyses and decision-making. Building and maintaining reports and interactive dashboards in Power BI. I develop and optimize workflows using Power Automate, and I built VBA automations that cut the time spent on repetitive tasks."
         },
-        tecnologias: ["Excel", "Power BI", "Power Automate", "Power Apps"]
+        tecnologias: ["Excel", "VBA", "Power BI", "Power Automate", "Power Apps"]
+    },
+    {
+        cargo: { pt: "Monitora voluntária — Padrões para Conteúdo Web", en: "Volunteer Teaching Assistant — Web Content Standards" },
+        empresa: "UNOESTE",
+        inicio: "2026-04",
+        fim: "2026-06",
+        descricao: {
+            pt: "Participei como monitora da disciplina de Padrões para Conteúdo Web, ensinando aos alunos novos uma introdução sobre HTML e CSS.",
+            en: "I worked as a teaching assistant for the Web Content Standards course, teaching new students an introduction to HTML and CSS."
+        },
+        tecnologias: ["HTML", "CSS", { pt: "Ensino", en: "Teaching" }]
     },
     {
         cargo: { pt: "Estágio em Desenvolvimento", en: "Development Internship" },
@@ -310,8 +427,8 @@ const experiencias = [
         inicio: "2024-05",
         fim: "2025-06",
         descricao: {
-            pt: "Atuei na análise e solução de problemas relacionados a medições e faturamentos, desenvolvendo raciocínio lógico, análise de dados e atenção a detalhes. Apoiei processos administrativos com foco em organização e gestão de informações. Realizei atendimento a clientes internos e externos, aprimorando habilidades de comunicação e empatia. Trabalhei em equipe em um ambiente dinâmico, aprimorando a colaboração e a gestão de prioridades.",
-            en: "I worked on analyzing and solving problems related to measurements and billing, developing logical reasoning, data analysis and attention to detail. I supported administrative processes with a focus on organization and information management. I served internal and external customers, improving communication and empathy skills. I worked in a team in a dynamic environment, improving collaboration and priority management."
+            pt: "Atuei na análise e solução de problemas relacionados a medições e faturamentos, desenvolvendo raciocínio lógico, análise de dados e atenção a detalhes. Apoiei processos administrativos com foco em organização e gestão de informações. Realizava em média 60 atendimentos por dia em 5 horas e reduzi pela metade o tempo médio de atendimento, mantendo a qualidade. Atendi clientes internos e externos, aprimorando habilidades de comunicação e empatia. Trabalhei em equipe em um ambiente dinâmico, aprimorando a colaboração e a gestão de prioridades.",
+            en: "I worked on analyzing and solving problems related to measurements and billing, developing logical reasoning, data analysis and attention to detail. I supported administrative processes with a focus on organization and information management. I handled an average of 60 customer calls a day in 5 hours and cut the average handling time in half while keeping quality. I served internal and external customers, improving communication and empathy skills. I worked in a team in a dynamic environment, improving collaboration and priority management."
         },
         tecnologias: [
             { pt: "Atendimento ao cliente", en: "Customer service" },
@@ -358,8 +475,16 @@ const formacao = [
         instituicao: "UNOESTE",
         status: "andamento",
         detalhe: { pt: "3º de 5 semestres", en: "3rd of 5 semesters" },
-        inicio: "",
-        fim: ""
+        inicio: "2025-10",
+        fim: "2027-12" // previsão de conclusão
+    },
+    {
+        curso: { pt: "Pós-graduação em Saúde Pública", en: "Postgraduate studies in Public Health" },
+        instituicao: "Faculdade Líbano",
+        status: "concluido",
+        detalhe: { pt: "", en: "" },
+        inicio: "2024-10",
+        fim: "2025-10"
     },
     {
         curso: { pt: "Biomedicina", en: "Biomedicine" },

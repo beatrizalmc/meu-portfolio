@@ -142,7 +142,8 @@
                         <div class="botoes-hero d-flex flex-row flex-wrap gap-3">
                             <a href="#projetos" class="btn-principal">Ver projetos</a>
                             <a href="#contato" class="btn-secundario">Entrar em contato</a>
-                            <!-- <a href="assets/curriculo.pdf" class="btn-secundario" target="_blank" rel="noopener noreferrer">Currículo</a> -->
+                            <!-- Currículo: quando o PDF existir, salve em assets/curriculo.pdf e remova o atributo hidden -->
+                            <a href="assets/curriculo.pdf" class="btn-secundario" target="_blank" rel="noopener noreferrer" hidden>Currículo</a>
                         </div>
                         <div class="redes d-flex flex-row gap-3 align-items-center" role="group" aria-label="Redes e contato">
                             <a href="https://www.linkedin.com/in/beatrizalmc" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Beatriz">
@@ -182,16 +183,16 @@
                         <h2>Sobre mim</h2>
                     </div>
                     <div class="col-12 col-lg-8 texto-sobre revelar">
-                            <p>Sou formada em Biomedicina e atualmente curso Análise e Desenvolvimento de Sistemas na UNOESTE, no 3º semestre. Hoje faço estágio em TI na COCAL, trabalhando com dados e automações em Power BI e Power Automate.</p>
+                            <p>Sou formada em Biomedicina e atualmente curso Análise e Desenvolvimento de Sistemas na UNOESTE, no 3º semestre de um curso de 5. Hoje faço estágio em TI na COCAL, trabalhando com dados e automações em Power BI e Power Automate, e antes atuei em um estágio de desenvolvimento web na OxigenWeb.</p>
                             <p>Também participo de iniciação científica (PROBIC) na UNOESTE, em um estudo sobre o uso de Machine Learning no acompanhamento do desempenho infantil.</p>
                             <p>Meu foco é o desenvolvimento Full Stack, principalmente web. Meu objetivo é crescer como desenvolvedora, aplicando o que aprendo em projetos reais e aprofundando meus conhecimentos nas áreas abaixo.</p>
                         <h3>Foco de estudo</h3>
                         <ul class="chips">
-                            <li>Back-end e APIs</li>
-                            <li>Bancos de dados</li>
-                            <li>Testes automatizados</li>
-                            <li>Segurança de aplicações</li>
-                            <li>IA aplicada ao desenvolvimento</li>
+                                <li>Back-end e APIs</li>
+                                <li>Bancos de dados</li>
+                                <li>Testes automatizados</li>
+                                <li>Segurança de aplicações</li>
+                                <li>IA aplicada ao desenvolvimento</li>
                         </ul>
                     </div>
                 </div>
@@ -204,6 +205,7 @@
                 <div class="cabecalho-secao revelar">
                     <p class="rotulo-secao">// habilidades</p>
                     <h2>Habilidades</h2>
+                    <p class="intro-secao">Organizei por área e indiquei meu nível atual em cada tecnologia.</p>
                 </div>
                 <ul class="legenda-niveis revelar" id="legenda-niveis" aria-label="Níveis"></ul>
                 <div class="lista-habilidades revelar" id="lista-habilidades"></div>
@@ -227,6 +229,7 @@
                     <p>Ative o JavaScript para ver os projetos aqui, ou acesse meu GitHub para conhecê-los.</p>
                 </noscript>
                 <div class="mais-projetos">
+                    <button type="button" class="btn-principal" id="btn-ver-mais" aria-controls="lista-projetos" aria-expanded="false" hidden>Ver mais projetos</button>
                     <a href="https://github.com/beatrizalmc" class="btn-secundario" target="_blank" rel="noopener noreferrer">Ver todos os repositórios no GitHub</a>
                 </div>
             </div>

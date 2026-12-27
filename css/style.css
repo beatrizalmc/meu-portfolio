@@ -1,3 +1,6 @@
+/* ==========================================================
+   Variáveis de cor (tema claro) e tema escuro
+   ========================================================== */
 :root {
     --fundo: #FBF7F5;
     --superficie: #FFFFFF;
@@ -855,7 +858,14 @@ footer .nome {
 }
 
 .projetos .mais-projetos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 40px;
+}
+
+.projetos .mais-projetos button {
+    cursor: pointer;
 }
 
 @media (max-width: 576px) {

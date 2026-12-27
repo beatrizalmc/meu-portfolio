@@ -119,6 +119,44 @@ projetos.forEach(projeto => {
     listaProjetos.appendChild(criarCardProjeto(projeto));
 });
 
+// Ver mais projetos: mostra só os primeiros e libera o resto ao clicar
+const btnVerMais = document.getElementById("btn-ver-mais");
+let filtroAtual = "todos";
+let projetosAbertos = false;
+
+function atualizarProjetos() {
+    const cards = [...listaProjetos.querySelectorAll(".card-projeto")];
+    const cardsDoFiltro = cards.filter(card => filtroAtual === "todos" || card.dataset.categoria === filtroAtual);
+    const escondidos = cardsDoFiltro.length - projetosIniciais;
+
+    cards.forEach(card => {
+        const posicao = cardsDoFiltro.indexOf(card);
+        card.hidden = posicao === -1 || (!projetosAbertos && posicao >= projetosIniciais);
+    });
+
+    btnVerMais.hidden = escondidos <= 0;
+    btnVerMais.setAttribute("aria-expanded", projetosAbertos);
+    btnVerMais.textContent = projetosAbertos ? textos.verMenos : `${textos.verMais} (${escondidos})`;
+}
+
+btnVerMais.addEventListener("click", () => {
+    projetosAbertos = !projetosAbertos;
+    atualizarProjetos();
+
+    if (projetosAbertos) {
+        // leva o foco para o primeiro projeto que apareceu
+        const primeiroNovo = listaProjetos.querySelectorAll(".card-projeto:not([hidden])")[projetosIniciais];
+        if (primeiroNovo) {
+            primeiroNovo.setAttribute("tabindex", "-1");
+            primeiroNovo.focus({ preventScroll: true });
+        }
+    } else {
+        document.getElementById("projetos").scrollIntoView();
+    }
+});
+
+atualizarProjetos();
+
 // Filtros: só aparecem se houver projetos em 2 ou mais categorias
 const categoriasEmUso = [...new Set(projetos.map(projeto => projeto.categoria))];
 
@@ -150,9 +188,9 @@ if (categoriasEmUso.length > 1) {
             item.setAttribute("aria-pressed", item === botao);
         });
 
-        listaProjetos.querySelectorAll(".card-projeto").forEach(card => {
-            card.hidden = botao.dataset.filtro !== "todos" && botao.dataset.filtro !== card.dataset.categoria;
-        });
+        filtroAtual = botao.dataset.filtro;
+        projetosAbertos = false;
+        atualizarProjetos();
     });
 }
 
