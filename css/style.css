@@ -808,6 +808,7 @@ footer .nome {
     top: 12px;
     right: 12px;
     color: var(--texto);
+    font-family: var(--fonte-corpo);
     font-size: 12px;
     font-weight: 600;
     background-color: var(--superficie);

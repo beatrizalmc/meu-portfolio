@@ -59,7 +59,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Linha 30 — Hackathon Tech Girls", en: "Linha 30 — Tech Girls Hackathon" },
-        status: { pt: "Em desenvolvimento", en: "In development" },
+        status: { pt: "Finalizado", en: "Completed" },
         descricao: {
             pt: "Projeto do Hackathon Tech Girls (tema Saúde Pública): acompanhamento da sífilis na gestação para equipes de UBS, do teste reagente ao parto. Usa IA (Google Gemini) para apoiar a leitura de laudos, com forte foco em segurança e testes automatizados.",
             en: "Tech Girls Hackathon project (Public Health theme): tracking syphilis during pregnancy for primary care (UBS) teams, from the reactive test to delivery. It uses AI (Google Gemini) to support reading lab reports, with a strong focus on security and automated testing."
@@ -113,7 +113,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Sistema de Gerenciamento de Organização de Casamento", en: "Wedding Planning Management System" },
-        status: { pt: "Em desenvolvimento", en: "In development" },
+        status: { pt: "Em andamento", en: "In progress" },
         descricao: {
             pt: "Nuply: o casamento e o dinheiro do casal no mesmo lugar. Reserva, pagamentos a fornecedores, vencimentos e metas, com API própria e testes automatizados.",
             en: "Nuply: the wedding and the couple's money in one place. Savings, vendor payments, due dates and goals, with a custom API and automated testing."
@@ -148,6 +148,24 @@ const projetos = [
     },
     {
         categoria: "back-end",
+        titulo: { pt: "Altiva — Aluguel de Equipamentos de Aventura", en: "Altiva — Adventure Gear Rental" },
+        status: { pt: "Finalizado", en: "Completed" },
+        descricao: {
+            pt: "Projeto acadêmico de Análise e Desenvolvimento de Sistemas, revisado para portfólio e focado no estudo de APIs. O catálogo e o painel de administração consomem uma API REST em Node.js e Express. O cálculo de aluguel é uma simulação: não reserva estoque nem processa pagamentos.",
+            en: "Academic Systems Analysis and Development project, revised for my portfolio and focused on learning APIs. The catalog and the admin panel consume a REST API built with Node.js and Express. The rental calculation is a simulation: it does not reserve stock or process payments."
+        },
+        tecnologias: ["Node.js", "Express", "MySQL", "API REST", "JavaScript"],
+        funcionalidades: {
+            pt: ["Catálogo de equipamentos consumindo a API", "Painel de administração", "Interface em HTML, CSS e módulos JavaScript com Fetch", "Simulação do valor do aluguel"],
+            en: ["Gear catalog consuming the API", "Admin panel", "Interface built with HTML, CSS and JavaScript modules using Fetch", "Rental price simulation"]
+        },
+        imagem: "images/proj-altiva.webp",
+        posicaoImagem: "center",
+        demo: "",
+        github: "https://github.com/beatrizalmc/projeto-altiva-api"
+    },
+    {
+        categoria: "back-end",
         titulo: { pt: "Automação de Organização de E-mail", en: "Email Organization Automation" },
         status: { pt: "Em andamento", en: "In progress" },
         descricao: {
@@ -167,7 +185,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Meu Portfólio", en: "My Portfolio" },
-        status: { pt: "Em andamento", en: "In progress" },
+        status: { pt: "Finalizado", en: "Completed" },
         descricao: {
             pt: "Meu portfólio profissional, desenvolvido com HTML, CSS e JavaScript e publicado no GitHub Pages.",
             en: "My professional portfolio, built with HTML, CSS and JavaScript and published on GitHub Pages."
@@ -185,7 +203,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Gerenciador de Cursos", en: "Course Manager" },
-        status: { pt: "", en: "" },
+        status: { pt: "Finalizado", en: "Completed" },
         descricao: {
             pt: "Certifika: gerenciador de certificados para organizar cursos, eventos e certificações em um só lugar, com filtros por área e situação e o total de horas acumuladas. Desenvolvido com React e Tailwind CSS.",
             en: "Certifika: a certificate manager to organize courses, events and certifications in one place, with filters by area and status and the total hours completed. Built with React and Tailwind CSS."
@@ -200,7 +218,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Gerador de CSS com IA", en: "AI CSS Generator" },
-        status: { pt: "", en: "" },
+        status: { pt: "Finalizado", en: "Completed" },
         descricao: {
             pt: "Gerador de código CSS com IA: você descreve o efeito que imagina e a ferramenta gera o código.",
             en: "AI-powered CSS code generator: you describe the effect you have in mind and the tool generates the code."
@@ -215,7 +233,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Flappy Bird", en: "Flappy Bird" },
-        status: { pt: "", en: "" },
+        status: { pt: "Finalizado", en: "Completed" },
         descricao: {
             pt: "Clone do famoso jogo Flappy Bird, desenvolvido com HTML, CSS e JavaScript.",
             en: "Clone of the famous Flappy Bird game, built with HTML, CSS and JavaScript."
@@ -230,7 +248,7 @@ const projetos = [
     {
         categoria: "web",
         titulo: { pt: "Mario Jump Game", en: "Mario Jump Game" },
-        status: { pt: "", en: "" },
+        status: { pt: "Finalizado", en: "Completed" },
         descricao: {
             pt: "Mini jogo inspirado no clássico Mario, desenvolvido com HTML, CSS e JavaScript puro, com foco em treinar lógica de programação, manipulação do DOM e eventos.",
             en: "Mini game inspired by the classic Mario, built with plain HTML, CSS and JavaScript, focused on practicing programming logic, DOM manipulation and events."
@@ -289,7 +307,7 @@ const habilidades = [
             { nome: "HTML", nivel: "avancado", icone: "images/tech/html5.svg" },
             { nome: "CSS", nivel: "avancado", icone: "images/tech/css3.svg" },
             { nome: "JavaScript", nivel: "intermediario", icone: "images/tech/javascript.svg" },
-            { nome: "React", nivel: "basico-intermediario", icone: "images/tech/react.svg" },
+            { nome: "React", nivel: "intermediario", icone: "images/tech/react.svg" },
             { nome: "Bootstrap", nivel: "intermediario", icone: "images/tech/bootstrap.svg" },
             { nome: "Tailwind CSS", nivel: "intermediario", icone: "images/tech/tailwindcss.svg" },
             { nome: "TypeScript", nivel: "basico", icone: "images/tech/typescript.svg" },
@@ -315,9 +333,7 @@ const habilidades = [
             { nome: "MySQL", nivel: "intermediario", icone: "images/tech/mysql.svg" },
             { nome: "SQL Server", nivel: "intermediario", icone: "images/tech/microsoftsqlserver.svg" },
             { nome: "PostgreSQL", nivel: "basico", icone: "images/tech/postgresql.svg" },
-            { nome: "Entity Framework", nivel: "basico", sigla: "EF" },
-            { nome: "Prisma", nivel: "basico", icone: "images/tech/prisma.svg" },
-            { nome: "Drizzle ORM", nivel: "basico", sigla: "Dz" }
+            { nome: "ORMs (Prisma, Drizzle, Entity Framework)", nivel: "basico", sigla: "ORM" }
         ]
     },
     {
@@ -327,7 +343,7 @@ const habilidades = [
             { nome: "Power BI", nivel: "intermediario", sigla: "BI" },
             { nome: "Power Automate", nivel: "basico", sigla: "PA" },
             { nome: "VBA", nivel: "basico", sigla: "VB" },
-            { nome: "Power Apps", nivel: "estudando", sigla: "Ap" }
+            { nome: "Power Apps", nivel: "basico", sigla: "Ap" }
         ]
     },
     {
@@ -338,8 +354,7 @@ const habilidades = [
             { nome: "Docker", nivel: "basico", icone: "images/tech/docker.svg" },
             { nome: "GitHub Actions", nivel: "basico", icone: "images/tech/githubactions.svg" },
             { nome: { pt: "Testes automatizados (Vitest, Playwright)", en: "Automated testing (Vitest, Playwright)" }, nivel: "basico", sigla: "QA" },
-            { nome: "Kanban", nivel: "intermediario", sigla: "Kb" },
-            { nome: { pt: "Metodologias ágeis", en: "Agile methodologies" }, nivel: "estudando", sigla: "Ag" }
+            { nome: { pt: "Metodologias ágeis (Kanban)", en: "Agile methodologies (Kanban)" }, nivel: "basico-intermediario", sigla: "Ag" }
         ]
     },
     {
